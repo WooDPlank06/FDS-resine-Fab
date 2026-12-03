@@ -33,13 +33,12 @@ Le dépôt est public : tout ce qui est dans le Sheet publié et dans ce dépôt
 1. Importer `modele/armoire-sheet-exemple.xlsx` dans Google Sheets. Il contient quatre onglets : `configuration`, `regles`, `produits`, `documents`.
 2. Pour chaque onglet : **Fichier, Partager, Publier sur le web**, choisir l'onglet, format **CSV (.csv)**, publier, copier le lien.
 3. Coller les quatre liens dans `config.js`, dans `sheets`.
-4. Dans l'onglet `configuration`, passer `mode_exemple` à `non` pour retirer le bandeau « exemple ».
 
 Les modifications du Sheet apparaissent après quelques minutes (délai de publication de Google). Si la page affiche « Données indisponibles », vérifier que les liens se terminent par `output=csv` et que chaque onglet est bien publié.
 
 ### Colonnes
 
-- `configuration` : paires `cle` / `valeur` (titre, sous-titre, numéros d'urgence, lignes d'urgence, date de vérification, texte du bandeau d'exemple, pied de page).
+- `configuration` : paires `cle` / `valeur` (titre, sous-titre, numéros d'urgence, lignes d'urgence, date de vérification, pied de page).
 - `regles` : `ordre`, `categorie`, `niveau` (`obligatoire`, `interdit`, `attention` ou `info`), `titre`, `detail`.
 - `produits` : `identifiant` (lettres minuscules, chiffres et tirets, unique), `nom`, `categorie`, `emplacement`, `ouverture` et `expiration` (format `2026-12-31`), `pictos` (codes séparés par `;` parmi `SGH02`, `SGH05`, `SGH07`, `SGH08`, `SGH09`), `epi` (`gants`, `lunettes`, `blouse`, `masque`), `dangers` (phrases séparées par `;`), `premiers_secours` (`Titre|texte` séparés par `;`), `stockage`, `incompatibilites`, `description`.
 - `documents` : `produit_id` (l'`identifiant` du produit), `titre`, `type` (FDS, Technique…), `lien`. Un `lien` qui commence par `exemple:` affiche un message au lieu d'ouvrir un fichier.

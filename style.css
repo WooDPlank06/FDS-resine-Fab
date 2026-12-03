@@ -52,7 +52,6 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ---------- Main ---------- */
 .main { padding: 16px 16px calc(var(--tabs-h) + 28px + env(safe-area-inset-bottom)); outline: none; }
-.demo { border: 1px solid var(--ink); border-left: 10px solid var(--orange); padding: 10px 12px; font-size: 14px; line-height: 20px; margin-bottom: 16px; }
 
 .hero { border: 1px solid var(--ink); display: grid; margin-bottom: 16px; }
 .hero-main { padding: 18px 16px 16px; }

@@ -128,11 +128,6 @@
       '<p class="sub">' + esc(sub) + '</p></div></div>';
   }
 
-  function demoBanner() {
-    return DATA.config.mode_exemple === "oui"
-      ? '<p class="demo">' + esc(DATA.config.message_exemple || "Données d'exemple. Remplacez-les dans le Google Sheet.") + "</p>" : "";
-  }
-
   function footerHTML() {
     var c = DATA.config, bits = [];
     if (c.derniere_verification) bits.push("Inventaire vérifié le " + esc(fmtDate(c.derniere_verification)) + ".");
@@ -144,8 +139,7 @@
 
   function viewRules() {
     var groups = groupBy(DATA.rules, "categorie");
-    return demoBanner() +
-      hero(DATA.config.sous_titre || "", "Sécurité", "Règles de l'espace résine, à lire avant de toucher un produit.") +
+    return hero(DATA.config.sous_titre || "", "Sécurité", "Règles de l'espace résine, à lire avant de toucher un produit.") +
       emergencyHTML() +
       '<div class="groups">' + groups.map(function (g) {
         return '<section class="panel"><h2>' + esc(g.key) + '</h2><ul class="pad">' + g.items.map(function (r) {
@@ -159,8 +153,7 @@
   }
 
   function viewStock() {
-    return demoBanner() +
-      hero(DATA.config.titre || "", "Armoire", DATA.items.length + " produits. Touchez un produit pour ses consignes et ses fiches.") +
+    return hero(DATA.config.titre || "", "Armoire", DATA.items.length + " produits. Touchez un produit pour ses consignes et ses fiches.") +
       '<label class="search"><span class="sr">Rechercher un produit</span><input id="q" type="search" placeholder="Rechercher un produit" autocomplete="off"></label>' +
       '<ul class="boxes" id="stock-list">' + DATA.items.map(function (it) {
         var n = list(it.pictos).length;
