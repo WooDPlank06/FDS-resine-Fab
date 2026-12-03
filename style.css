@@ -59,12 +59,7 @@ h1, h2, h3 { text-wrap: balance; }
 .eyebrow { font: 700 12px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; }
 .accent { font: 800 clamp(48px, 15vw, 90px)/1.05 var(--font-display); margin-top: 8px; overflow-wrap: anywhere; }
 .sub { font: 500 clamp(19px, 5vw, 26px)/1.25 var(--font-sans); margin-top: 8px; max-width: 34ch; }
-.swatches { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
-.swatches i { display: block; height: 26px; }
-.swatches .o { background: var(--orange); }
-.swatches .b { background: var(--blue); }
-.swatches .m { background: var(--magenta); }
-.swatches .mv { background: var(--mauve); grid-column: 1 / 3; height: 18px; border-top: 1px solid var(--ink); }
+.hero-band { height: 10px; background: var(--gradient-brand); border-top: 1px solid var(--ink); }
 
 .item-head { margin-bottom: 16px; }
 .item-head h1 { font: 900 clamp(30px, 8vw, 50px)/1.1 var(--font-sans); margin-top: 8px; }
@@ -179,11 +174,9 @@ h1, h2, h3 { text-wrap: balance; }
   .side-sos b { font: 900 19px/1 var(--font-sans); white-space: nowrap; }
 
   .main { padding: 36px 44px 56px; }
-  .hero { grid-template-columns: minmax(0, 1fr) 380px; margin-bottom: 20px; }
+  .hero { margin-bottom: 20px; }
   .hero-main { padding: 28px 28px 26px; }
-  .swatches { border-top: 0; border-left: 1px solid var(--ink); align-content: start; grid-auto-rows: min-content; padding: 0; }
-  .swatches i { height: 92px; }
-  .swatches .mv { height: 60px; }
+  .hero-band { height: 14px; }
   .sos-body { padding: 18px 20px 20px; }
   .calls { grid-template-columns: 1fr 1fr 1.7fr; }
   .calls .call:last-child { grid-column: auto; }
@@ -197,4 +190,12 @@ h1, h2, h3 { text-wrap: balance; }
   .item-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px; align-items: start; }
   .col { gap: 20px; }
   .toast { left: auto; right: 24px; bottom: 24px; max-width: 380px; }
+}
+
+/* Coin FabLab : trois diagonales du haut vers la gauche */
+.corner { position: fixed; top: 0; left: 0; width: 72px; height: 72px; z-index: 40; pointer-events: none; }
+.top-in { padding-left: 84px; }
+@media (min-width: 900px) {
+  .corner { width: 92px; height: 92px; }
+  .side-brand { padding-top: 90px; }
 }

@@ -1,6 +1,6 @@
 // Copie des CSV pour ouvrir index.html sans serveur. Régénérée par build_data.py.
 window.ARMOIRE_BUNDLE = {
- "config": [
+ "configuration": [
   {
    "cle": "titre",
    "valeur": "Armoire de sécurité"
@@ -14,11 +14,11 @@ window.ARMOIRE_BUNDLE = {
    "valeur": "2026-12-03"
   },
   {
-   "cle": "mode_demo",
+   "cle": "mode_exemple",
    "valeur": "oui"
   },
   {
-   "cle": "message_demo",
+   "cle": "message_exemple",
    "valeur": "Emplacements d'exemple. Produits relevés sur les étiquettes de l'armoire le 3 décembre 2026."
   },
   {
@@ -54,7 +54,7 @@ window.ARMOIRE_BUNDLE = {
    "valeur": "Gardez la version papier des fiches de données de sécurité à portée de main."
   }
  ],
- "rules": [
+ "regles": [
   {
    "ordre": "1",
    "categorie": "Équipement de protection",
@@ -168,16 +168,15 @@ window.ARMOIRE_BUNDLE = {
    "detail": "Évitez de manipuler les produits seul·e dans l'espace. Signalez tout flacon abîmé ou toute fuite au responsable."
   }
  ],
- "items": [
+ "produits": [
   {
-   "id": "resine-elegoo-abs-grise",
+   "identifiant": "resine-elegoo-abs-grise",
    "nom": "Résine ABS-like 3.0 Pro grise",
    "categorie": "Résine",
-   "etagere": "Étagère 1 · Résines",
    "emplacement": "Gauche",
    "ouverture": "",
    "expiration": "2028-07-05",
-   "pictos": "GHS07;GHS09",
+   "pictos": "SGH07;SGH09",
    "epi": "gants;masque;lunettes;blouse",
    "dangers": "Pictogramme point d'exclamation : irritant ou nocif, voir la FDS;Pictogramme environnement : dangereux pour le milieu aquatique",
    "premiers_secours": "Peau|Retirer l'excès au papier, laver abondamment à l'eau et au savon. Pas de solvant.;Yeux|Rincer à l'eau pendant 15 minutes en écartant les paupières. Retirer les lentilles si possible.;Ingestion|Rincer la bouche. Ne pas faire vomir. Appeler le centre antipoison.",
@@ -186,14 +185,13 @@ window.ARMOIRE_BUNDLE = {
    "description": "ELEGOO, résine photopolymère 405 nm, bidon de 2 kg. Secouer avant usage, gants et masque pour l'utiliser. Production le 6 juillet 2026."
   },
   {
-   "id": "resine-anycubic-noire",
+   "identifiant": "resine-anycubic-noire",
    "nom": "Résine Standard noire",
    "categorie": "Résine",
-   "etagere": "Étagère 1 · Résines",
    "emplacement": "Centre",
    "ouverture": "",
    "expiration": "2025-05-05",
-   "pictos": "GHS07;GHS09",
+   "pictos": "SGH07;SGH09",
    "epi": "gants;masque;lunettes;blouse",
    "dangers": "À confirmer sur la FDS : irritation de la peau et des yeux, allergie cutanée possible, dangereux pour le milieu aquatique",
    "premiers_secours": "Peau|Retirer l'excès au papier, laver abondamment à l'eau et au savon. Pas de solvant.;Yeux|Rincer à l'eau pendant 15 minutes en écartant les paupières. Retirer les lentilles si possible.;Ingestion|Rincer la bouche. Ne pas faire vomir. Appeler le centre antipoison.",
@@ -202,14 +200,13 @@ window.ARMOIRE_BUNDLE = {
    "description": "ANYCUBIC Standard Resin, flacon de 1 kg. Secouer avant usage. Lot RPTHE2306C1101, date \"B.B.\" 2025.05.05 sur l'étiquette."
   },
   {
-   "id": "resine-standard-blanche",
+   "identifiant": "resine-standard-blanche",
    "nom": "Résine Standard 2.0 blanche",
    "categorie": "Résine",
-   "etagere": "Étagère 1 · Résines",
    "emplacement": "Droite",
    "ouverture": "",
    "expiration": "",
-   "pictos": "GHS07;GHS09",
+   "pictos": "SGH07;SGH09",
    "epi": "gants;masque;lunettes;blouse",
    "dangers": "À confirmer sur la FDS : irritation de la peau et des yeux, allergie cutanée possible, dangereux pour le milieu aquatique",
    "premiers_secours": "Peau|Retirer l'excès au papier, laver abondamment à l'eau et au savon. Pas de solvant.;Yeux|Rincer à l'eau pendant 15 minutes en écartant les paupières. Retirer les lentilles si possible.;Ingestion|Rincer la bouche. Ne pas faire vomir. Appeler le centre antipoison.",
@@ -218,14 +215,13 @@ window.ARMOIRE_BUNDLE = {
    "description": "Résine photopolymère Standard 2.0, blanche. Étiquette abîmée : marque et date limite à relever sur le flacon."
   },
   {
-   "id": "isopropanol",
+   "identifiant": "isopropanol",
    "nom": "Alcool isopropylique 99,9 %",
    "categorie": "Solvant",
-   "etagere": "Étagère 2 · Solvants et nettoyants",
    "emplacement": "Gauche",
    "ouverture": "",
    "expiration": "2028-09-02",
-   "pictos": "GHS02;GHS07",
+   "pictos": "SGH02;SGH07",
    "epi": "gants;lunettes",
    "dangers": "H225 Liquide et vapeurs très inflammables;H319 Provoque une sévère irritation des yeux;H336 Peut provoquer somnolence ou vertiges",
    "premiers_secours": "Inhalation|Sortir à l'air frais et rester au repos. Appeler le 15 si gêne respiratoire.;Yeux|Rincer à l'eau pendant 15 minutes en écartant les paupières. Retirer les lentilles si possible.;Peau|Laver à l'eau et au savon.;Ingestion|Rincer la bouche. Ne pas faire vomir. Appeler le centre antipoison.",
@@ -234,14 +230,13 @@ window.ARMOIRE_BUNDLE = {
    "description": "Qualité EP / USP, bidon de 5 L (Medilife). CAS 67-63-0. Nettoyage des pièces imprimées. Production le 2 septembre 2026."
   },
   {
-   "id": "substitut-acetone",
+   "identifiant": "substitut-acetone",
    "nom": "Substitut d'acétone",
    "categorie": "Solvant",
-   "etagere": "Étagère 2 · Solvants et nettoyants",
    "emplacement": "Centre",
    "ouverture": "",
    "expiration": "",
-   "pictos": "GHS07",
+   "pictos": "SGH07",
    "epi": "gants;lunettes",
    "dangers": "H315 Provoque une irritation cutanée;H319 Provoque une sévère irritation des yeux",
    "premiers_secours": "Yeux|Rincer à l'eau pendant 15 minutes en écartant les paupières. Retirer les lentilles si possible.;Peau|Retirer l'excès au papier, laver abondamment à l'eau et au savon. Pas de solvant.;Ingestion|Rincer la bouche. Ne pas faire vomir. Appeler le centre antipoison.",
@@ -250,14 +245,13 @@ window.ARMOIRE_BUNDLE = {
    "description": "Onyx Biotech, dissolvant non inflammable, flacons de 1 L. Fiche de données de sécurité par QR code sur l'étiquette."
   },
   {
-   "id": "vhb-surface-cleaner-8986",
+   "identifiant": "vhb-surface-cleaner-8986",
    "nom": "3M VHB Surface Cleaner 8986",
    "categorie": "Solvant",
-   "etagere": "Étagère 2 · Solvants et nettoyants",
    "emplacement": "Droite",
    "ouverture": "",
    "expiration": "",
-   "pictos": "GHS02;GHS07",
+   "pictos": "SGH02;SGH07",
    "epi": "gants;lunettes",
    "dangers": "H225 Liquide et vapeurs très inflammables;H319 Provoque une sévère irritation des yeux;H336 Peut provoquer somnolence ou vertiges",
    "premiers_secours": "Inhalation|Sortir à l'air frais et rester au repos. Appeler le 15 si gêne respiratoire.;Yeux|Rincer à l'eau pendant 15 minutes en écartant les paupières. Retirer les lentilles si possible.;Peau|Laver à l'eau et au savon.;Ingestion|Rincer la bouche. Ne pas faire vomir. Appeler le centre antipoison.",
@@ -266,10 +260,9 @@ window.ARMOIRE_BUNDLE = {
    "description": "Nettoyant à base d'alcool pour surfaces avant collage de ruban VHB. Usage industriel."
   },
   {
-   "id": "nettoyant-vitres",
+   "identifiant": "nettoyant-vitres",
    "nom": "Nettoyant vitres et miroirs",
    "categorie": "Nettoyant",
-   "etagere": "Étagère 2 · Solvants et nettoyants",
    "emplacement": "Bas",
    "ouverture": "",
    "expiration": "",
@@ -282,14 +275,13 @@ window.ARMOIRE_BUNDLE = {
    "description": "Onyx, bidon de 5 L. À pulvériser puis essuyer."
   },
   {
-   "id": "electrolyte-cuivre",
+   "identifiant": "electrolyte-cuivre",
    "nom": "Électrolyte de cuivre brillant",
    "categorie": "Électrolyte",
-   "etagere": "Étagère 3 · Galvanoplastie et divers",
    "emplacement": "Gauche",
    "ouverture": "",
    "expiration": "",
-   "pictos": "GHS05;GHS09",
+   "pictos": "SGH05;SGH09",
    "epi": "gants;lunettes;blouse",
    "dangers": "Provoque de graves brûlures de la peau et de graves lésions des yeux;Très toxique pour les organismes aquatiques, effets néfastes à long terme;Contient du sulfate de cuivre et de l'acide sulfurique",
    "premiers_secours": "Peau|Retirer les vêtements contaminés. Rincer la peau à l'eau abondamment.;Yeux|Rincer avec précaution à l'eau pendant plusieurs minutes. Retirer les lentilles si possible. Appeler immédiatement le centre antipoison ou un médecin.;Ingestion|Rincer la bouche. Ne pas faire vomir.;Inhalation|Sortir à l'air frais. Appeler le centre antipoison en cas de malaise.",
@@ -298,14 +290,13 @@ window.ARMOIRE_BUNDLE = {
    "description": "Dr. Galva, bain de cuivre acide, 1000 mL, article 1043-100. Gants et lunettes de protection."
   },
   {
-   "id": "free-nickel",
+   "identifiant": "free-nickel",
    "nom": "Free-Nickel, électrolyte de nickel",
    "categorie": "Électrolyte",
-   "etagere": "Étagère 3 · Galvanoplastie et divers",
    "emplacement": "Droite",
    "ouverture": "",
    "expiration": "",
-   "pictos": "GHS05;GHS07",
+   "pictos": "SGH05;SGH07",
    "epi": "gants;lunettes;blouse",
    "dangers": "Provoque une irritation cutanée;Provoque de graves lésions des yeux;Dangereux pour les organismes aquatiques, effets néfastes à long terme;Contient des sels de nickel (sulfate, dichlorure, sulfamate)",
    "premiers_secours": "Peau|Laver abondamment à l'eau et au savon. Consulter si l'irritation persiste.;Yeux|Rincer avec précaution à l'eau pendant plusieurs minutes. Retirer les lentilles si possible. Appeler immédiatement le centre antipoison ou un médecin.;Ingestion|Rincer la bouche. Appeler le centre antipoison.",
@@ -314,10 +305,9 @@ window.ARMOIRE_BUNDLE = {
    "description": "Dr. Galva, bain de nickel brillant, 1000 mL, article 1042-100. Gants et lunettes de protection."
   },
   {
-   "id": "huile-compresseur",
+   "identifiant": "huile-compresseur",
    "nom": "Huile de compresseur",
    "categorie": "Huile",
-   "etagere": "Étagère 3 · Galvanoplastie et divers",
    "emplacement": "Bas",
    "ouverture": "",
    "expiration": "",
@@ -330,10 +320,9 @@ window.ARMOIRE_BUNDLE = {
    "description": "Huile variée pour compresseur. Marque et grade à relever sur le bidon."
   },
   {
-   "id": "eau-demineralisee",
+   "identifiant": "eau-demineralisee",
    "nom": "Eau déminéralisée",
    "categorie": "Eau",
-   "etagere": "Étagère 3 · Galvanoplastie et divers",
    "emplacement": "Sol",
    "ouverture": "",
    "expiration": "",
@@ -346,144 +335,84 @@ window.ARMOIRE_BUNDLE = {
    "description": "Eau déminéralisée."
   }
  ],
- "docs": [
+ "documents": [
   {
-   "item_id": "resine-elegoo-abs-grise",
+   "produit_id": "resine-elegoo-abs-grise",
    "titre": "Fiche de données de sécurité",
    "type": "FDS",
-   "url": "demo:fds-resine-elegoo-abs-grise"
+   "lien": "exemple:fds-resine-elegoo-abs-grise"
   },
   {
-   "item_id": "resine-elegoo-abs-grise",
+   "produit_id": "resine-elegoo-abs-grise",
    "titre": "Fiche technique fabricant",
    "type": "Technique",
-   "url": "demo:tds-resine-elegoo-abs-grise"
+   "lien": "exemple:tds-resine-elegoo-abs-grise"
   },
   {
-   "item_id": "resine-elegoo-abs-grise",
-   "titre": "Consignes d'utilisation du club",
-   "type": "Consigne",
-   "url": "demo:consigne-resine-elegoo-abs-grise"
-  },
-  {
-   "item_id": "resine-anycubic-noire",
+   "produit_id": "resine-anycubic-noire",
    "titre": "Fiche de données de sécurité",
    "type": "FDS",
-   "url": "demo:fds-resine-anycubic-noire"
+   "lien": "exemple:fds-resine-anycubic-noire"
   },
   {
-   "item_id": "resine-anycubic-noire",
+   "produit_id": "resine-anycubic-noire",
    "titre": "Fiche technique fabricant",
    "type": "Technique",
-   "url": "demo:tds-resine-anycubic-noire"
+   "lien": "exemple:tds-resine-anycubic-noire"
   },
   {
-   "item_id": "resine-anycubic-noire",
-   "titre": "Consignes d'utilisation du club",
-   "type": "Consigne",
-   "url": "demo:consigne-resine-anycubic-noire"
-  },
-  {
-   "item_id": "resine-standard-blanche",
+   "produit_id": "resine-standard-blanche",
    "titre": "Fiche de données de sécurité",
    "type": "FDS",
-   "url": "demo:fds-resine-standard-blanche"
+   "lien": "exemple:fds-resine-standard-blanche"
   },
   {
-   "item_id": "resine-standard-blanche",
+   "produit_id": "resine-standard-blanche",
    "titre": "Fiche technique fabricant",
    "type": "Technique",
-   "url": "demo:tds-resine-standard-blanche"
+   "lien": "exemple:tds-resine-standard-blanche"
   },
   {
-   "item_id": "resine-standard-blanche",
-   "titre": "Consignes d'utilisation du club",
-   "type": "Consigne",
-   "url": "demo:consigne-resine-standard-blanche"
-  },
-  {
-   "item_id": "isopropanol",
+   "produit_id": "isopropanol",
    "titre": "Fiche de données de sécurité",
    "type": "FDS",
-   "url": "demo:fds-isopropanol"
+   "lien": "exemple:fds-isopropanol"
   },
   {
-   "item_id": "isopropanol",
-   "titre": "Consignes d'utilisation du club",
-   "type": "Consigne",
-   "url": "demo:consigne-isopropanol"
-  },
-  {
-   "item_id": "substitut-acetone",
+   "produit_id": "substitut-acetone",
    "titre": "Fiche de données de sécurité",
    "type": "FDS",
-   "url": "demo:fds-substitut-acetone"
+   "lien": "exemple:fds-substitut-acetone"
   },
   {
-   "item_id": "substitut-acetone",
-   "titre": "Consignes d'utilisation du club",
-   "type": "Consigne",
-   "url": "demo:consigne-substitut-acetone"
-  },
-  {
-   "item_id": "vhb-surface-cleaner-8986",
+   "produit_id": "vhb-surface-cleaner-8986",
    "titre": "Fiche de données de sécurité (3M, anglais)",
    "type": "FDS",
-   "url": "https://www.farnell.com/datasheets/3198677.pdf"
+   "lien": "https://www.farnell.com/datasheets/3198677.pdf"
   },
   {
-   "item_id": "vhb-surface-cleaner-8986",
-   "titre": "Consignes d'utilisation du club",
-   "type": "Consigne",
-   "url": "demo:consigne-vhb-surface-cleaner-8986"
-  },
-  {
-   "item_id": "nettoyant-vitres",
+   "produit_id": "nettoyant-vitres",
    "titre": "Fiche de données de sécurité",
    "type": "FDS",
-   "url": "demo:fds-nettoyant-vitres"
+   "lien": "exemple:fds-nettoyant-vitres"
   },
   {
-   "item_id": "nettoyant-vitres",
-   "titre": "Consignes d'utilisation du club",
-   "type": "Consigne",
-   "url": "demo:consigne-nettoyant-vitres"
-  },
-  {
-   "item_id": "electrolyte-cuivre",
+   "produit_id": "electrolyte-cuivre",
    "titre": "Fiche de données de sécurité",
    "type": "FDS",
-   "url": "demo:fds-electrolyte-cuivre"
+   "lien": "exemple:fds-electrolyte-cuivre"
   },
   {
-   "item_id": "electrolyte-cuivre",
-   "titre": "Consignes d'utilisation du club",
-   "type": "Consigne",
-   "url": "demo:consigne-electrolyte-cuivre"
-  },
-  {
-   "item_id": "free-nickel",
+   "produit_id": "free-nickel",
    "titre": "Fiche de données de sécurité",
    "type": "FDS",
-   "url": "demo:fds-free-nickel"
+   "lien": "exemple:fds-free-nickel"
   },
   {
-   "item_id": "free-nickel",
-   "titre": "Consignes d'utilisation du club",
-   "type": "Consigne",
-   "url": "demo:consigne-free-nickel"
-  },
-  {
-   "item_id": "huile-compresseur",
+   "produit_id": "huile-compresseur",
    "titre": "Fiche de données de sécurité",
    "type": "FDS",
-   "url": "demo:fds-huile-compresseur"
-  },
-  {
-   "item_id": "huile-compresseur",
-   "titre": "Consignes d'utilisation du club",
-   "type": "Consigne",
-   "url": "demo:consigne-huile-compresseur"
+   "lien": "exemple:fds-huile-compresseur"
   }
  ]
 };

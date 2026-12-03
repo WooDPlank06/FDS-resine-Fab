@@ -11,8 +11,8 @@ config = [
  ("titre", "Armoire de sécurité"),
  ("sous_titre", "DeVinci FabLab · Espace résine"),
  ("derniere_verification", "2026-12-03"),
- ("mode_demo", "oui"),
- ("message_demo", "Emplacements d'exemple. Produits relevés sur les étiquettes de l'armoire le 3 décembre 2026."),
+ ("mode_exemple", "oui"),
+ ("message_exemple", "Emplacements d'exemple. Produits relevés sur les étiquettes de l'armoire le 3 décembre 2026."),
  ("numero_secours", "112"),
  ("numero_samu", "15"),
  ("numero_antipoison", "01 40 05 48 48"),
@@ -67,59 +67,59 @@ RESIN_INCOMP = "Acides, bases, oxydants, chaleur."
 RESIN_NOTE = "À confirmer sur la FDS : "
 
 items = [
- dict(id="resine-elegoo-abs-grise", nom="Résine ABS-like 3.0 Pro grise", categorie="Résine",
-      etagere="Étagère 1 · Résines", emplacement="Gauche",
+ dict(identifiant="resine-elegoo-abs-grise", nom="Résine ABS-like 3.0 Pro grise", categorie="Résine",
+      emplacement="Gauche",
       quantite=1.4, unite="kg", capacite=2, seuil_bas=0.5, ouverture="", expiration="2028-07-05",
-      pictos="GHS07;GHS09", epi="gants;masque;lunettes;blouse",
+      pictos="SGH07;SGH09", epi="gants;masque;lunettes;blouse",
       dangers="Pictogramme point d'exclamation : irritant ou nocif, voir la FDS;Pictogramme environnement : dangereux pour le milieu aquatique",
       premiers_secours=";".join([AID_SKIN, AID_EYES, AID_SWALLOW]),
       stockage=RESIN_STORE, incompatibilites=RESIN_INCOMP,
       description="ELEGOO, résine photopolymère 405 nm, bidon de 2 kg. Secouer avant usage, gants et masque pour l'utiliser. Production le 6 juillet 2026."),
- dict(id="resine-anycubic-noire", nom="Résine Standard noire", categorie="Résine",
-      etagere="Étagère 1 · Résines", emplacement="Centre",
+ dict(identifiant="resine-anycubic-noire", nom="Résine Standard noire", categorie="Résine",
+      emplacement="Centre",
       quantite=0.8, unite="kg", capacite=1, seuil_bas=0.3, ouverture="", expiration="2025-05-05",
-      pictos="GHS07;GHS09", epi="gants;masque;lunettes;blouse",
+      pictos="SGH07;SGH09", epi="gants;masque;lunettes;blouse",
       dangers=RESIN_NOTE + "irritation de la peau et des yeux, allergie cutanée possible, dangereux pour le milieu aquatique",
       premiers_secours=";".join([AID_SKIN, AID_EYES, AID_SWALLOW]),
       stockage=RESIN_STORE, incompatibilites=RESIN_INCOMP,
       description="ANYCUBIC Standard Resin, flacon de 1 kg. Secouer avant usage. Lot RPTHE2306C1101, date \"B.B.\" 2025.05.05 sur l'étiquette."),
- dict(id="resine-standard-blanche", nom="Résine Standard 2.0 blanche", categorie="Résine",
-      etagere="Étagère 1 · Résines", emplacement="Droite",
+ dict(identifiant="resine-standard-blanche", nom="Résine Standard 2.0 blanche", categorie="Résine",
+      emplacement="Droite",
       quantite=0.5, unite="kg", capacite=1, seuil_bas=0.3, ouverture="", expiration="",
-      pictos="GHS07;GHS09", epi="gants;masque;lunettes;blouse",
+      pictos="SGH07;SGH09", epi="gants;masque;lunettes;blouse",
       dangers=RESIN_NOTE + "irritation de la peau et des yeux, allergie cutanée possible, dangereux pour le milieu aquatique",
       premiers_secours=";".join([AID_SKIN, AID_EYES, AID_SWALLOW]),
       stockage=RESIN_STORE, incompatibilites=RESIN_INCOMP,
       description="Résine photopolymère Standard 2.0, blanche. Étiquette abîmée : marque et date limite à relever sur le flacon."),
- dict(id="isopropanol", nom="Alcool isopropylique 99,9 %", categorie="Solvant",
-      etagere="Étagère 2 · Solvants et nettoyants", emplacement="Gauche",
+ dict(identifiant="isopropanol", nom="Alcool isopropylique 99,9 %", categorie="Solvant",
+      emplacement="Gauche",
       quantite=3.2, unite="L", capacite=5, seuil_bas=1, ouverture="", expiration="2028-09-02",
-      pictos="GHS02;GHS07", epi="gants;lunettes",
+      pictos="SGH02;SGH07", epi="gants;lunettes",
       dangers="H225 Liquide et vapeurs très inflammables;H319 Provoque une sévère irritation des yeux;H336 Peut provoquer somnolence ou vertiges",
       premiers_secours=";".join([AID_AIR, AID_EYES, "Peau|Laver à l'eau et au savon.", AID_SWALLOW]),
       stockage="Endroit frais et sec, à l'abri des sources de chaleur et de la lumière directe du soleil. Tenir hors de portée des enfants.",
       incompatibilites="Flammes, surfaces chaudes, étincelles. Les vapeurs, plus lourdes que l'air, se répandent au sol et peuvent revenir en flamme.",
       description="Qualité EP / USP, bidon de 5 L (Medilife). CAS 67-63-0. Nettoyage des pièces imprimées. Production le 2 septembre 2026."),
- dict(id="substitut-acetone", nom="Substitut d'acétone", categorie="Solvant",
-      etagere="Étagère 2 · Solvants et nettoyants", emplacement="Centre",
+ dict(identifiant="substitut-acetone", nom="Substitut d'acétone", categorie="Solvant",
+      emplacement="Centre",
       quantite=2, unite="flacons", capacite="", seuil_bas=1, ouverture="", expiration="",
-      pictos="GHS07", epi="gants;lunettes",
+      pictos="SGH07", epi="gants;lunettes",
       dangers="H315 Provoque une irritation cutanée;H319 Provoque une sévère irritation des yeux",
       premiers_secours=";".join([AID_EYES, AID_SKIN, AID_SWALLOW]),
       stockage="Flacon bien fermé, à l'abri de la chaleur.",
       incompatibilites="",
       description="Onyx Biotech, dissolvant non inflammable, flacons de 1 L. Fiche de données de sécurité par QR code sur l'étiquette."),
- dict(id="vhb-surface-cleaner-8986", nom="3M VHB Surface Cleaner 8986", categorie="Solvant",
-      etagere="Étagère 2 · Solvants et nettoyants", emplacement="Droite",
+ dict(identifiant="vhb-surface-cleaner-8986", nom="3M VHB Surface Cleaner 8986", categorie="Solvant",
+      emplacement="Droite",
       quantite=0.7, unite="L", capacite=1, seuil_bas=0.25, ouverture="", expiration="",
-      pictos="GHS02;GHS07", epi="gants;lunettes",
+      pictos="SGH02;SGH07", epi="gants;lunettes",
       dangers="H225 Liquide et vapeurs très inflammables;H319 Provoque une sévère irritation des yeux;H336 Peut provoquer somnolence ou vertiges",
       premiers_secours=";".join([AID_AIR, AID_EYES, "Peau|Laver à l'eau et au savon.", AID_SWALLOW]),
       stockage="Flacon fermé, bien ventilé, loin de toute flamme ou source de chaleur.",
       incompatibilites="Flammes, étincelles, surfaces chaudes.",
       description="Nettoyant à base d'alcool pour surfaces avant collage de ruban VHB. Usage industriel."),
- dict(id="nettoyant-vitres", nom="Nettoyant vitres et miroirs", categorie="Nettoyant",
-      etagere="Étagère 2 · Solvants et nettoyants", emplacement="Bas",
+ dict(identifiant="nettoyant-vitres", nom="Nettoyant vitres et miroirs", categorie="Nettoyant",
+      emplacement="Bas",
       quantite=4.5, unite="L", capacite=5, seuil_bas=1, ouverture="", expiration="",
       pictos="", epi="",
       dangers="Aucun pictogramme visible sur l'étiquette. Lire la FDS avant usage.",
@@ -127,10 +127,10 @@ items = [
       stockage="Bidon fermé, hors de portée des enfants.",
       incompatibilites="Ne pas mélanger avec d'autres produits.",
       description="Onyx, bidon de 5 L. À pulvériser puis essuyer."),
- dict(id="electrolyte-cuivre", nom="Électrolyte de cuivre brillant", categorie="Électrolyte",
-      etagere="Étagère 3 · Galvanoplastie et divers", emplacement="Gauche",
+ dict(identifiant="electrolyte-cuivre", nom="Électrolyte de cuivre brillant", categorie="Électrolyte",
+      emplacement="Gauche",
       quantite=900, unite="mL", capacite=1000, seuil_bas=250, ouverture="", expiration="",
-      pictos="GHS05;GHS09", epi="gants;lunettes;blouse",
+      pictos="SGH05;SGH09", epi="gants;lunettes;blouse",
       dangers="Provoque de graves brûlures de la peau et de graves lésions des yeux;Très toxique pour les organismes aquatiques, effets néfastes à long terme;Contient du sulfate de cuivre et de l'acide sulfurique",
       premiers_secours=";".join([
         "Peau|Retirer les vêtements contaminés. Rincer la peau à l'eau abondamment.",
@@ -140,10 +140,10 @@ items = [
       stockage="Flacon d'origine bien fermé, hors de portée des enfants. Ne pas respirer les poussières, vapeurs ou aérosols.",
       incompatibilites="Bases, solvants inflammables, autres électrolytes.",
       description="Dr. Galva, bain de cuivre acide, 1000 mL, article 1043-100. Gants et lunettes de protection."),
- dict(id="free-nickel", nom="Free-Nickel, électrolyte de nickel", categorie="Électrolyte",
-      etagere="Étagère 3 · Galvanoplastie et divers", emplacement="Droite",
+ dict(identifiant="free-nickel", nom="Free-Nickel, électrolyte de nickel", categorie="Électrolyte",
+      emplacement="Droite",
       quantite=1000, unite="mL", capacite=1000, seuil_bas=250, ouverture="", expiration="",
-      pictos="GHS05;GHS07", epi="gants;lunettes;blouse",
+      pictos="SGH05;SGH07", epi="gants;lunettes;blouse",
       dangers="Provoque une irritation cutanée;Provoque de graves lésions des yeux;Dangereux pour les organismes aquatiques, effets néfastes à long terme;Contient des sels de nickel (sulfate, dichlorure, sulfamate)",
       premiers_secours=";".join([
         "Peau|Laver abondamment à l'eau et au savon. Consulter si l'irritation persiste.",
@@ -152,8 +152,8 @@ items = [
       stockage="Flacon d'origine bien fermé, hors de portée des enfants. Ne pas respirer les vapeurs ou aérosols.",
       incompatibilites="Bases, solvants inflammables, autres électrolytes.",
       description="Dr. Galva, bain de nickel brillant, 1000 mL, article 1042-100. Gants et lunettes de protection."),
- dict(id="huile-compresseur", nom="Huile de compresseur", categorie="Huile",
-      etagere="Étagère 3 · Galvanoplastie et divers", emplacement="Bas",
+ dict(identifiant="huile-compresseur", nom="Huile de compresseur", categorie="Huile",
+      emplacement="Bas",
       quantite=1, unite="L", capacite=2, seuil_bas=0.5, ouverture="", expiration="",
       pictos="", epi="gants",
       dangers="Non relevé sur une étiquette. Lire la FDS du fabricant avant usage.",
@@ -161,8 +161,8 @@ items = [
       stockage="Bidon bien fermé, à l'écart des sources de chaleur.",
       incompatibilites="Flammes, oxydants forts.",
       description="Huile variée pour compresseur. Marque et grade à relever sur le bidon."),
- dict(id="eau-demineralisee", nom="Eau déminéralisée", categorie="Eau",
-      etagere="Étagère 3 · Galvanoplastie et divers", emplacement="Sol",
+ dict(identifiant="eau-demineralisee", nom="Eau déminéralisée", categorie="Eau",
+      emplacement="Sol",
       quantite=3, unite="L", capacite=5, seuil_bas=1, ouverture="", expiration="",
       pictos="", epi="",
       dangers="Aucun danger. Ne pas boire.",
@@ -173,27 +173,25 @@ items = [
 ]
 
 docs = []
-def add(i, t, ty, u): docs.append(dict(item_id=i, titre=t, type=ty, url=u))
+def add(i, t, ty, u): docs.append(dict(produit_id=i, titre=t, type=ty, lien=u))
 for it in items:
-    i = it["id"]
+    i = it["identifiant"]
     if i == "eau-demineralisee": continue
     if i == "vhb-surface-cleaner-8986":
         add(i, "Fiche de données de sécurité (3M, anglais)", "FDS", "https://www.farnell.com/datasheets/3198677.pdf")
-        add(i, "Consignes d'utilisation du club", "Consigne", f"demo:consigne-{i}")
         continue
-    add(i, "Fiche de données de sécurité", "FDS", f"demo:fds-{i}")
+    add(i, "Fiche de données de sécurité", "FDS", f"exemple:fds-{i}")
     if it["categorie"] == "Résine":
-        add(i, "Fiche technique fabricant", "Technique", f"demo:tds-{i}")
-    add(i, "Consignes d'utilisation du club", "Consigne", f"demo:consigne-{i}")
+        add(i, "Fiche technique fabricant", "Technique", f"exemple:tds-{i}")
 
 tabs = {
-  "config": (["cle", "valeur"], [dict(cle=k, valeur=v) for k, v in config]),
-  "rules": (["ordre", "categorie", "niveau", "titre", "detail"],
+  "configuration": (["cle", "valeur"], [dict(cle=k, valeur=v) for k, v in config]),
+  "regles": (["ordre", "categorie", "niveau", "titre", "detail"],
             [dict(ordre=a, categorie=b, niveau=c, titre=d, detail=e) for a, b, c, d, e in rules]),
-  "items": (["id","nom","categorie","etagere","emplacement",
+  "produits": (["identifiant","nom","categorie","emplacement",
              "ouverture","expiration","pictos","epi","dangers","premiers_secours","stockage",
              "incompatibilites","description"], items),
-  "docs": (["item_id", "titre", "type", "url"], docs),
+  "documents": (["produit_id", "titre", "type", "lien"], docs),
 }
 
 bundle = {}

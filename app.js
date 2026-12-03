@@ -46,10 +46,10 @@
   }
 
   function loadAll() {
-    return Promise.all(["config", "rules", "items", "docs"].map(loadTab)).then(function (t) {
+    return Promise.all(["configuration", "regles", "produits", "documents"].map(loadTab)).then(function (t) {
       t[0].forEach(function (r) { DATA.config[r.cle] = r.valeur; });
       DATA.rules = t[1].sort(function (a, b) { return num(a.ordre) - num(b.ordre); });
-      DATA.items = t[2].filter(function (r) { return r.id; });
+      DATA.items = t[2].filter(function (r) { return r.identifiant; });
       DATA.docs = t[3];
     });
   }
@@ -85,11 +85,11 @@
   /* ---------- Icônes ---------- */
 
   var GHS = {
-    GHS02: { label: "Inflammable", g: '<path d="M12 2.5c.6 3.3 4.7 5.2 4.7 9.9A4.7 4.7 0 0 1 12 17.2a4.7 4.7 0 0 1-4.7-4.8c0-2 1-3.3 2-4.4.2 1.5.9 2.4 1.8 2.8C11 8.2 11.2 5.2 12 2.5z"/><rect x="7" y="19" width="10" height="2" rx="1"/>' },
-    GHS05: { label: "Corrosif", g: '<path d="M3 4.4l4.4-1.9 1.6 3.9-4.4 1.9z"/><path d="M15 2.5l4.4 1.9-1.6 3.9L13.4 6.4z"/><path d="M7 10.2c.8 1.2 1.5 2.1 1.5 3a1.5 1.5 0 0 1-3 0c0-.9.7-1.8 1.5-3z"/><path d="M17 10.2c.8 1.2 1.5 2.1 1.5 3a1.5 1.5 0 0 1-3 0c0-.9.7-1.8 1.5-3z"/><path d="M2.5 17h8.5l1 2.5H3.5z"/><path d="M13.5 15.5h8V19h-8z"/>' },
-    GHS07: { label: "Irritant, nocif", g: '<rect x="10.4" y="3" width="3.2" height="11.5" rx="1.4"/><circle cx="12" cy="19.2" r="2"/>' },
-    GHS08: { label: "Danger pour la santé", g: '<circle cx="9" cy="5.6" r="2.6"/><path d="M4 21v-7c0-3 2-5 5-5s5 2 5 5v7z"/><path d="M17.8 8.5l1 2.4 2.6.3-2 1.7.6 2.6-2.2-1.4-2.2 1.4.6-2.6-2-1.7 2.6-.3z"/>' },
-    GHS09: { label: "Danger pour l'environnement", g: '<path d="M7.5 12.5h-4l4-6h-2l4.5-4.5 4.5 4.5h-2l4 6z"/><rect x="6.7" y="12.5" width="1.6" height="4"/><path d="M10 20c2-2.2 5-2.2 7 0-2 2.2-5 2.2-7 0zM17 20l2.8-2v4z"/>' }
+    SGH02: { label: "Inflammable", g: '<path d="M12 2.5c.6 3.3 4.7 5.2 4.7 9.9A4.7 4.7 0 0 1 12 17.2a4.7 4.7 0 0 1-4.7-4.8c0-2 1-3.3 2-4.4.2 1.5.9 2.4 1.8 2.8C11 8.2 11.2 5.2 12 2.5z"/><rect x="7" y="19" width="10" height="2" rx="1"/>' },
+    SGH05: { label: "Corrosif", g: '<path d="M3 4.4l4.4-1.9 1.6 3.9-4.4 1.9z"/><path d="M15 2.5l4.4 1.9-1.6 3.9L13.4 6.4z"/><path d="M7 10.2c.8 1.2 1.5 2.1 1.5 3a1.5 1.5 0 0 1-3 0c0-.9.7-1.8 1.5-3z"/><path d="M17 10.2c.8 1.2 1.5 2.1 1.5 3a1.5 1.5 0 0 1-3 0c0-.9.7-1.8 1.5-3z"/><path d="M2.5 17h8.5l1 2.5H3.5z"/><path d="M13.5 15.5h8V19h-8z"/>' },
+    SGH07: { label: "Irritant, nocif", g: '<rect x="10.4" y="3" width="3.2" height="11.5" rx="1.4"/><circle cx="12" cy="19.2" r="2"/>' },
+    SGH08: { label: "Danger pour la santé", g: '<circle cx="9" cy="5.6" r="2.6"/><path d="M4 21v-7c0-3 2-5 5-5s5 2 5 5v7z"/><path d="M17.8 8.5l1 2.4 2.6.3-2 1.7.6 2.6-2.2-1.4-2.2 1.4.6-2.6-2-1.7 2.6-.3z"/>' },
+    SGH09: { label: "Danger pour l'environnement", g: '<path d="M7.5 12.5h-4l4-6h-2l4.5-4.5 4.5 4.5h-2l4 6z"/><rect x="6.7" y="12.5" width="1.6" height="4"/><path d="M10 20c2-2.2 5-2.2 7 0-2 2.2-5 2.2-7 0zM17 20l2.8-2v4z"/>' }
   };
 
   function ghsIcon(code, size) {
@@ -130,12 +130,12 @@
 
   function hero(eyebrow, word, sub) {
     return '<div class="hero"><div class="hero-main"><p class="eyebrow">' + esc(eyebrow) + '</p><h1 class="accent">' + esc(word) + "</h1>" +
-      '<p class="sub">' + esc(sub) + '</p></div><div class="swatches" aria-hidden="true"><i class="o"></i><i class="b"></i><i class="m"></i><i class="mv"></i></div></div>';
+      '<p class="sub">' + esc(sub) + '</p></div></div>';
   }
 
   function demoBanner() {
-    return DATA.config.mode_demo === "oui"
-      ? '<p class="demo">' + esc(DATA.config.message_demo || "Données d'exemple. Remplacez-les dans le Google Sheet.") + "</p>" : "";
+    return DATA.config.mode_exemple === "oui"
+      ? '<p class="demo">' + esc(DATA.config.message_exemple || "Données d'exemple. Remplacez-les dans le Google Sheet.") + "</p>" : "";
   }
 
   function footerHTML() {
@@ -170,23 +170,23 @@
       '<ul class="boxes" id="stock-list">' + DATA.items.map(function (it) {
         var n = list(it.pictos).length;
         return '<li data-q="' + esc((it.nom + " " + it.categorie).toLowerCase()) + '">' +
-          '<a class="box" href="#item-' + esc(it.id) + '"><span class="eyebrow">' + esc(it.categorie) + "</span>" +
+          '<a class="box" href="#item-' + esc(it.identifiant) + '"><span class="eyebrow">' + esc(it.categorie) + "</span>" +
           '<span class="box-name">' + esc(it.nom) + "</span>" +
           '<span class="box-foot">' + (n ? '<span class="box-pics">' + pictosMini(it) + "</span>" : '<span class="box-none">Aucun pictogramme</span>') + "</span></a></li>";
       }).join("") + '</ul><p class="empty" id="empty" hidden>Aucun produit ne correspond à cette recherche.</p>' + footerHTML();
   }
 
   function viewItem(id) {
-    var it = DATA.items.filter(function (x) { return x.id === id; })[0];
+    var it = DATA.items.filter(function (x) { return x.identifiant === id; })[0];
     if (!it) {
       return '<div class="item-head"><a class="back" href="#armoire">Retour à l\'armoire</a><h1>Produit introuvable</h1>' +
         '<p class="lead">Ce produit n\'est plus dans le Google Sheet. Retournez à la liste.</p></div>';
     }
     var pictos = list(it.pictos), epis = list(it.epi), dangers = list(it.dangers), aids = list(it.premiers_secours);
-    var docs = DATA.docs.filter(function (d) { return d.item_id === it.id; });
+    var docs = DATA.docs.filter(function (d) { return d.produit_id === it.identifiant; });
 
     var rows = [];
-    if (it.etagere) rows.push("<div><dt>Emplacement</dt><dd>" + esc(it.etagere) + (it.emplacement ? ", " + esc(it.emplacement.toLowerCase()) : "") + "</dd></div>");
+    if (it.emplacement) rows.push("<div><dt>Emplacement</dt><dd>" + esc(it.emplacement) + "</dd></div>");
     if (it.ouverture) rows.push("<div><dt>Ouvert le</dt><dd>" + esc(fmtDate(it.ouverture)) + "</dd></div>");
     if (it.expiration) {
       var n = daysUntil(it.expiration);
@@ -218,8 +218,8 @@
 
     var docCard = '<section class="panel" aria-labelledby="h-doc"><h2 id="h-doc">Documents</h2><div class="pad">' +
       (docs.length ? '<ul class="docs">' + docs.map(function (d) {
-        var demo = /^demo/.test(d.url);
-        return '<li><a class="doc" href="' + (demo ? "#" : esc(d.url)) + '"' + (demo ? ' data-demo="1"' : ' target="_blank" rel="noopener"') + ">" +
+        var demo = /^exemple/.test(d.lien);
+        return '<li><a class="doc" href="' + (demo ? "#" : esc(d.lien)) + '"' + (demo ? ' data-demo="1"' : ' target="_blank" rel="noopener"') + ">" +
           '<span class="doc-type">' + esc(d.type) + '</span><span class="doc-title">' + esc(d.titre) + "</span></a></li>";
       }).join("") + "</ul>" : "<p>Aucun document pour ce produit.</p>") + "</div></section>";
 
@@ -233,15 +233,15 @@
 
   function renderChrome() {
     document.getElementById("top").innerHTML =
-      '<div class="top-in"><div class="brand">' + logoHTML() + brandHTML() + '</div><a class="sos-pill" href="#regles" data-sos>Urgence</a></div><div class="band" aria-hidden="true"></div>';
+      '<div class="top-in"><div class="brand">' + logoHTML() + brandHTML() + '</div><a class="sos-pill" href="#regles" data-sos>Urgence</a></div>';
 
     var c = DATA.config;
     document.getElementById("side").innerHTML =
-      '<div class="side-brand">' + logoHTML() + brandHTML() + '</div><div class="band" aria-hidden="true"></div>' +
+      '<div class="side-brand">' + logoHTML() + brandHTML() + '</div>' +
       '<nav class="side-nav" aria-label="Sections"><a href="#regles" data-nav="regles">Règles de sécurité</a>' +
       '<a href="#armoire" data-nav="armoire">Contenu de l\'armoire</a>' +
       '<div class="side-items"><h2>Produits</h2>' + DATA.items.map(function (it) {
-        return '<a class="side-item" href="#item-' + esc(it.id) + '" data-nav="item-' + esc(it.id) + '">' + esc(it.nom) + "</a>";
+        return '<a class="side-item" href="#item-' + esc(it.identifiant) + '" data-nav="item-' + esc(it.identifiant) + '">' + esc(it.nom) + "</a>";
       }).join("") + "</div></nav>" +
       '<div class="side-sos"><h2>Urgence</h2>' +
       '<div><b>' + esc(c.numero_secours || "") + "</b><span>Secours</span></div>" +
@@ -254,7 +254,7 @@
     var view = document.getElementById("view"), key = "regles", title = "Règles de sécurité", html;
     if (h === "armoire") { key = "armoire"; title = "Contenu de l'armoire"; html = viewStock(); }
     else if (h.indexOf("item-") === 0) {
-      key = h; var it = DATA.items.filter(function (x) { return "item-" + x.id === h; })[0];
+      key = h; var it = DATA.items.filter(function (x) { return "item-" + x.identifiant === h; })[0];
       title = it ? it.nom : "Produit introuvable"; html = viewItem(h.slice(5));
     } else html = viewRules();
 
@@ -286,7 +286,7 @@
     if (!a) return;
     if (a.hasAttribute("data-demo")) {
       e.preventDefault();
-      toast("Document d'exemple. Dans le Google Sheet, mettez le lien du PDF dans la colonne url de l'onglet docs.");
+      toast("Document d'exemple. Dans le Google Sheet, mettez le lien du PDF dans la colonne lien de l'onglet documents.");
     } else if (a.hasAttribute("data-sos") && (location.hash === "#regles" || !location.hash)) {
       e.preventDefault(); window.scrollTo(0, 0);
     }
