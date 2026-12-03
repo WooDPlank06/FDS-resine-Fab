@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Armoire de sécurité</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+
+  <header class="top" id="top"></header>
+
+  <aside class="side" id="side" aria-label="Navigation"></aside>
+
+  <main class="main" id="view" tabindex="-1">
+    <p class="loading">Chargement des données…</p>
+  </main>
+
+  <nav class="tabs" id="tabs" aria-label="Navigation principale">
+    <a href="#regles" data-nav="regles">Règles</a>
+    <a href="#armoire" data-nav="armoire">Armoire</a>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="config.js"></script>
+<script src="data/bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
