@@ -33,16 +33,11 @@
   }
 
   function loadTab(name) {
-    var url = (CFG.sheets && CFG.sheets[name]) || CFG.local[name];
+    var url = CFG.sheets && CFG.sheets[name];
+    if (!url) return Promise.reject(new Error("Lien manquant pour l'onglet " + name));
     return fetch(url, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(parseCSV)
-      .catch(function (err) {
-        if (window.ARMOIRE_BUNDLE && window.ARMOIRE_BUNDLE[name] && !(CFG.sheets && CFG.sheets[name])) {
-          return window.ARMOIRE_BUNDLE[name];
-        }
-        throw err;
-      });
+      .then(parseCSV);
   }
 
   function loadAll() {

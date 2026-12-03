@@ -15,12 +15,10 @@ Adresse prévue : <https://woodplank06.github.io/FDS-resine-Fab/>
 | --- | --- |
 | `index.html`, `style.css`, `app.js` | La page (aucune dépendance, aucun build) |
 | `config.js` | Liens des quatre onglets du Google Sheet |
-| `data/*.csv` | Données d'exemple, lues tant que `config.js` est vide |
-| `data/bundle.js` | Copie des CSV pour ouvrir `index.html` sans serveur |
-| `data/armoire-sheet-exemple.xlsx` | À importer dans Google Sheets comme modèle |
+| `modele/armoire-sheet-exemple.xlsx` | Modèle à importer dans Google Sheets |
 | `assets/`, `fonts/` | Logos et polices de la charte (voir les `LISEZMOI.md`) |
 | `qr/` | QR code et étiquette à imprimer pour l'adresse ci-dessus |
-| `tools/` | Scripts Python pour régénérer les données d'exemple et le QR code |
+| `tools/` | Script Python pour régénérer le QR code |
 
 ## Mettre en ligne (GitHub Pages)
 
@@ -32,9 +30,9 @@ Le dépôt est public : tout ce qui est dans le Sheet publié et dans ce dépôt
 
 ## Brancher le vrai Google Sheet
 
-1. Importer `data/armoire-sheet-exemple.xlsx` dans Google Sheets. Il contient quatre onglets : `configuration`, `regles`, `produits`, `documents`.
+1. Importer `modele/armoire-sheet-exemple.xlsx` dans Google Sheets. Il contient quatre onglets : `configuration`, `regles`, `produits`, `documents`.
 2. Pour chaque onglet : **Fichier, Partager, Publier sur le web**, choisir l'onglet, format **CSV (.csv)**, publier, copier le lien.
-3. Coller les quatre liens dans `config.js`, dans `sheets`. Un onglet laissé vide lit le fichier du dossier `data/`.
+3. Coller les quatre liens dans `config.js`, dans `sheets`.
 4. Dans l'onglet `configuration`, passer `mode_exemple` à `non` pour retirer le bandeau « exemple ».
 
 Les modifications du Sheet apparaissent après quelques minutes (délai de publication de Google). Si la page affiche « Données indisponibles », vérifier que les liens se terminent par `output=csv` et que chaque onglet est bien publié.
@@ -44,7 +42,7 @@ Les modifications du Sheet apparaissent après quelques minutes (délai de publi
 - `configuration` : paires `cle` / `valeur` (titre, sous-titre, numéros d'urgence, lignes d'urgence, date de vérification, texte du bandeau d'exemple, pied de page).
 - `regles` : `ordre`, `categorie`, `niveau` (`obligatoire`, `interdit`, `attention` ou `info`), `titre`, `detail`.
 - `produits` : `identifiant` (lettres minuscules, chiffres et tirets, unique), `nom`, `categorie`, `emplacement`, `ouverture` et `expiration` (format `2026-12-31`), `pictos` (codes séparés par `;` parmi `SGH02`, `SGH05`, `SGH07`, `SGH08`, `SGH09`), `epi` (`gants`, `lunettes`, `blouse`, `masque`), `dangers` (phrases séparées par `;`), `premiers_secours` (`Titre|texte` séparés par `;`), `stockage`, `incompatibilites`, `description`.
-- `documents` : `produit_id` (l'`identifiant` du produit), `titre`, `type` (FDS, Technique, Consigne…), `lien`. Un `lien` qui commence par `exemple:` affiche un message au lieu d'ouvrir un fichier.
+- `documents` : `produit_id` (l'`identifiant` du produit), `titre`, `type` (FDS, Technique…), `lien`. Un `lien` qui commence par `exemple:` affiche un message au lieu d'ouvrir un fichier.
 
 Évitez le caractère `;` à l'intérieur d'un texte : il sert de séparateur.
 
@@ -74,7 +72,7 @@ Pour le tag NFC, écrire l'adresse avec l'application NFC Tools, puis verrouille
 python3 -m http.server 8000
 ```
 
-Ouvrir <http://localhost:8000>. Ouvrir directement `index.html` fonctionne aussi, avec les données d'exemple de `data/bundle.js`.
+Ouvrir <http://localhost:8000>. La page lit le Google Sheet : il faut une connexion, et un serveur local (l'ouverture directe du fichier `index.html` est bloquée par le navigateur).
 
 ## Identité visuelle
 
