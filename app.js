@@ -174,7 +174,6 @@
     var docs = DATA.docs.filter(function (d) { return d.produit_id === it.identifiant; });
 
     var rows = [];
-    if (it.emplacement) rows.push("<div><dt>Emplacement</dt><dd>" + esc(it.emplacement) + "</dd></div>");
     if (it.ouverture) rows.push("<div><dt>Ouvert le</dt><dd>" + esc(fmtDate(it.ouverture)) + "</dd></div>");
     if (it.expiration) {
       var n = daysUntil(it.expiration);
