@@ -41,7 +41,7 @@ Les modifications du Sheet apparaissent après quelques minutes (délai de publi
 - `configuration` : paires `cle` / `valeur` (titre, sous-titre, numéros d'urgence, lignes d'urgence, date de vérification, pied de page).
 - `regles` : `ordre`, `categorie`, `niveau` (`obligatoire`, `interdit`, `attention` ou `info`), `titre`, `detail`.
 - `produits` : `identifiant` (lettres minuscules, chiffres et tirets, unique), `nom`, `categorie`, `ouverture` et `expiration` (format `2026-12-31`), `pictos` (codes séparés par `;` parmi `SGH02`, `SGH05`, `SGH07`, `SGH08`, `SGH09`), `epi` (`gants`, `lunettes`, `blouse`, `masque`), `dangers` (phrases séparées par `;`), `premiers_secours` (`Titre|texte` séparés par `;`), `stockage`, `incompatibilites`, `description`.
-- `documents` : `produit_id` (l'`identifiant` du produit), `titre`, `type` (FDS, Technique…), `lien`. Un `lien` qui commence par `exemple:` affiche un message au lieu d'ouvrir un fichier.
+- `documents` : `produit_id` (l'`identifiant` du produit), `titre`, `type` (FDS, Technique…), `lien`. Un `lien` qui commence par `exemple:` affiche un message au lieu d'ouvrir un fichier. Pour un PDF hébergé dans ce dépôt, mettez-le dans le dossier `documents/` et écrivez `documents/nom-du-fichier.pdf` dans `lien`.
 
 Évitez le caractère `;` à l'intérieur d'un texte : il sert de séparateur.
 
