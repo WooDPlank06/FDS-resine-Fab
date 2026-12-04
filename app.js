@@ -153,7 +153,7 @@
   }
 
   function viewStock() {
-    return hero(DATA.config.titre || "", "Armoire", DATA.items.length + " produits. Touchez un produit pour ses consignes et ses fiches.") +
+    return hero(DATA.config.titre || "", "Armoire", DATA.items.length + " produits. Choisissez un produit pour voir ses consignes et ses fiches.") +
       '<label class="search"><span class="sr">Rechercher un produit</span><input id="q" type="search" placeholder="Rechercher un produit" autocomplete="off"></label>' +
       '<ul class="boxes" id="stock-list">' + DATA.items.map(function (it) {
         var n = list(it.pictos).length;
