@@ -46,18 +46,18 @@ d.text((70, 125), "Armoire de sécurité", font=font(black, 104), fill=INK)
 # gradient band blue -> mauve -> magenta
 def lerp(c1, c2, t): return tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(3))
 rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
-for x in range(W):
+for x in range(2, W - 2):
     t = x / (W - 1)
     col = lerp(rgb(BLUE), rgb(MAUVE), t * 2) if t < .5 else lerp(rgb(MAUVE), rgb(MAGENTA), (t - .5) * 2)
     d.line([(x, 280), (x, 310)], fill=col)
-d.line([(0, 280), (W, 280)], fill=INK, width=2); d.line([(0, 310), (W, 310)], fill=INK, width=2)
+d.line([(2, 280), (W - 3, 280)], fill=INK, width=2); d.line([(2, 310), (W - 3, 310)], fill=INK, width=2)
 
 q = qr.resize((900, 900), Image.NEAREST)
 im.paste(q, ((W - 900) // 2, 390))
 # swatches orange, blue, magenta in that order
-sw = 400
+sw = (W - 140) / 3          # three equal swatches spanning the content width (70 px margins)
 for i, c in enumerate([ORANGE, BLUE, MAGENTA]):
-    d.rectangle([70 + i * sw, 1310, 70 + (i + 1) * sw, 1340], fill=c, outline=INK, width=2)
+    d.rectangle([round(70 + i * sw), 1310, round(70 + (i + 1) * sw), 1340], fill=c, outline=INK, width=2)
 d.text((70, 1375), "Scannez ou approchez votre téléphone", font=font(black, 54), fill=INK)
 d.text((70, 1450), "Règles de sécurité et contenu de l'armoire", font=font(reg, 40), fill=INK)
 d.rectangle([70, 1535, W - 70, 1640], fill=RED, outline=INK, width=3)
